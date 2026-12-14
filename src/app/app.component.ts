@@ -1,6 +1,6 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { PoComponentsModule, PoFieldModule, PoNotificationService, PoTableColumn } from '@po-ui/ng-components';
+import { PoComponentsModule, PoFieldModule, PoNotificationService, PoTableColumn, PoThemeA11yEnum, PoThemeService, PoThemeTypeEnum, poThemeDefault } from '@po-ui/ng-components';
 import { DadosPessoaisModel, Historico } from './shared/models';
 import { ButtonDocumentModel, DocumentResponse, DTAVisionOCRComponent } from 'dta-vision-ocr';
 
@@ -8,6 +8,7 @@ import { ButtonDocumentModel, DocumentResponse, DTAVisionOCRComponent } from 'dt
   selector: 'app-root',
   imports: [FormsModule, PoFieldModule, PoComponentsModule, ReactiveFormsModule, DTAVisionOCRComponent],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.css'
 })
 export class AppComponent implements OnInit {
@@ -36,7 +37,10 @@ export class AppComponent implements OnInit {
   user = "";
   contingency: string = '';
   
-  constructor( public poNotification: PoNotificationService, private readonly formBuilder: FormBuilder) { }
+  constructor( public poNotification: PoNotificationService, private readonly formBuilder: FormBuilder) {
+    // Tema claro do PO UI, mesmo com tema escuro salvo no navegador. O "false" preserva a preferência salva.
+    inject(PoThemeService).setTheme(poThemeDefault, PoThemeTypeEnum.light, PoThemeA11yEnum.AAA, false);
+  }
 
   ngOnInit() {
     this.form = this.formBuilder.group({

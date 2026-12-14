@@ -1,6 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 
-:root {
+/* ":root:root" mantém estas cores acima das do tema aplicado pelo PoThemeService. */
+:root:root {
     --color-brand-01-lightest: #d7f0fe;
     --color-brand-01-lighter: #9cd8fc;
     --color-brand-01-light: #6bc5fa;
