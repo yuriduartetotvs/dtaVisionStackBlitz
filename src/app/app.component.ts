@@ -67,22 +67,22 @@ export class AppComponent implements OnInit {
       "canUserSet": true,
       "userFields": [
         {
-          "fieldLabel": "Teste",
+          "fieldDescription": "Teste",
           "fieldName": "name",
           "fieldType": "string"
         },
         {
-          "fieldLabel": "CPF",
+          "fieldDescription": "CPF",
           "fieldName": "cpf",
           "fieldType": "string"
         },
         {
-          "fieldLabel": "validade",
+          "fieldDescription": "validade",
           "fieldName": "validade",
           "fieldType": "string"
         },
         {
-          "fieldLabel": "data de nascimento",
+          "fieldDescription": "data de nascimento",
           "fieldName": "dataNascimento",
           "fieldType": "string"
         }
@@ -96,7 +96,7 @@ export class AppComponent implements OnInit {
         {
           "fieldName": "alunoInfo",
           "fieldType": "object",
-          userArray: [
+          subFields: [
             {
               "fieldName": "nomeAluno",
               "fieldType": "string"
@@ -110,7 +110,7 @@ export class AppComponent implements OnInit {
         {
           "fieldName": "disciplinas",
           "fieldType": "array",
-          userArray: [
+          subFields: [
             {
               "fieldName": "disciplina",
               "fieldType": "string"
